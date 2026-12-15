@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pick a Box, mntuwam ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #14080e;
+      --bg-mid: #240c18;
+      --card-surface: rgba(42, 16, 29, 0.78);
+      --card-border: rgba(244, 182, 206, 0.22);
+      --rose-gold: #f3c6a5;
+      --blush: #ff8fb1;
+      --hot-rose: #e63973;
+      --gold-grand: #ffd166;
+      --text-main: #fff7fa;
+      --text-muted: #d8b4c3;
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(230, 57, 115, 0.24), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(255, 209, 102, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(155, 29, 78, 0.28), transparent 50%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #11060c 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px 48px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 260px;
+      height: 260px;
+      background: rgba(255, 143, 177, 0.16);
+      top: -60px;
+      left: -60px;
+    }
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 209, 102, 0.11);
+      bottom: -80px;
+      right: -70px;
+      animation-delay: -4s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(22px, 18px) scale(1.08); }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 560px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 182, 206, 0.24);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.25rem, 7vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #ffffff 10%, var(--rose-gold) 55%, var(--blush) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 450px;
+      margin: 0 auto 14px;
+    }
+
+    .rule-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(255, 209, 102, 0.09);
+      border: 1px solid rgba(255, 209, 102, 0.28);
+      color: #ffe39f;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .boxes-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .gift-box-btn {
+      appearance: none;
+      border: 1px solid var(--card-border);
+      background: linear-gradient(155deg, rgba(64, 22, 43, 0.88), rgba(29, 10, 20, 0.94));
+      border-radius: 22px;
+      padding: 22px 14px 18px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 158px;
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, opacity 0.3s ease;
+    }
+
+    .gift-box-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.12) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+    }
+
+    .gift-box-btn:hover:not(:disabled) {
+      transform: translateY(-6px) scale(1.02);
+      border-color: rgba(255, 209, 102, 0.55);
+      box-shadow: 0 24px 45px rgba(230, 57, 115, 0.24), 0 0 0 1px rgba(255, 209, 102, 0.2);
+    }
+
+    .gift-box-btn:hover:not(:disabled)::before {
+      transform: translateX(120%);
+    }
+
+    .gift-box-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .box-number {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .box-visual {
+      width: 68px;
+      height: 68px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-box-btn:hover:not(:disabled) .box-visual {
+      transform: scale(1.1) rotate(-3deg);
+    }
+
+    .box-base {
+      width: 54px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #ff5d8f, #b5174d);
+      position: relative;
+      margin-top: 12px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .box-base::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 10px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #ffe599, #f4a226);
+    }
+
+    .box-lid {
+      width: 62px;
+      height: 15px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #ff7aa2, #c91856);
+      position: absolute;
+      top: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+
+    .box-lid::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 10px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #fff0b8, #f4a226);
+    }
+
+    .ribbon-bow {
+      position: absolute;
+      top: -1px;
+      font-size: 1.15rem;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+      transition: transform 0.35s ease;
+    }
+
+    .box-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .gift-box-btn.selected {
+      border-color: var(--gold-grand);
+      background: linear-gradient(160deg, rgba(92, 30, 58, 0.95), rgba(43, 13, 28, 0.98));
+      box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.45), 0 20px 40px rgba(230, 57, 115, 0.35);
+      opacity: 1 !important;
+    }
+
+    .gift-box-btn.selected .box-lid {
+      transform: translateY(-13px) rotate(-14deg);
+      opacity: 0.85;
+    }
+
+    .gift-box-btn.locked-other {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .gift-box-btn.peek-unpicked {
+      opacity: 0.82;
+      cursor: default;
+      transform: none !important;
+      border-style: dashed;
+      border-color: rgba(244, 182, 206, 0.32);
+      background: linear-gradient(160deg, rgba(36, 14, 26, 0.8), rgba(20, 8, 15, 0.9));
+    }
+
+    .peek-prize-badge {
+      margin-top: 2px;
+      padding: 5px 9px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--rose-gold);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .result-card {
+      margin-top: 24px;
+      background: var(--card-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 26px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: var(--glass-shadow);
+      animation: cardReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .result-badge {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      background: rgba(255, 209, 102, 0.16);
+      color: var(--gold-grand);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+    }
+
+    .result-emoji {
+      font-size: 3.1rem;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .result-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.85rem, 6vw, 2.4rem);
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .result-desc {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 430px;
+      margin: 0 auto 18px;
+    }
+
+    .verification-box {
+      background: rgba(16, 6, 12, 0.65);
+      border: 1px dashed rgba(244, 182, 206, 0.35);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .verification-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .verification-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--rose-gold);
+      font-weight: 700;
+    }
+
+    .verification-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: var(--gold-grand);
+      background: rgba(255, 209, 102, 0.12);
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .verification-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .screenshot-callout {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ffd6e5;
+    }
+
+    .peek-section {
+      margin-top: 6px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .peek-btn {
+      appearance: none;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 143, 177, 0.45);
+      background: linear-gradient(135deg, rgba(230, 57, 115, 0.25), rgba(255, 143, 177, 0.14));
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .peek-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-grand);
+      background: linear-gradient(135deg, rgba(230, 57, 115, 0.38), rgba(255, 209, 102, 0.18));
+    }
+
+    .confirm-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(20, 7, 14, 0.78);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      animation: cardReveal 0.25s ease;
+    }
+
+    .confirm-text {
+      font-size: 0.86rem;
+      color: #ffe8f0;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-confirm-yes {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      background: linear-gradient(135deg, var(--hot-rose), #ff758f);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-confirm-cancel {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .peek-unlocked-banner {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 209, 102, 0.11);
+      border: 1px solid rgba(255, 209, 102, 0.3);
+      font-size: 0.85rem;
+      color: #ffe9b3;
+      line-height: 1.45;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: rgba(216, 180, 195, 0.65);
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: rgba(216, 180, 195, 0.55);
+      font-size: 0.72rem;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 8px;
+      display: inline-block;
+    }
+    .reset-link:hover {
+      color: var(--rose-gold);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="app-container">
+    <header class="header">
+      <div class="eyebrow">✨ Mystery Gift Edition • 6 Boxes</div>
+      <h1>Pick a Box, mntuwam</h1>
+      <p class="subtitle">
+        Six boxes, one choice only. Take a screenshot of your first pick and send it over—no cheating!
+      </p>
+      <div class="rule-pill">
+        <span>📸</span>
+        <span>Rule: Screenshot your 1st choice before peeking at the rest!</span>
+      </div>
+    </header>
+
+    <section id="boxes-grid" class="boxes-grid" aria-label="Six mystery gift boxes"></section>
+
+    <section id="result-card" class="result-card hidden" aria-live="polite">
+      <div id="result-badge" class="result-badge">Official First Pick</div>
+      <span id="result-emoji" class="result-emoji">🎁</span>
+      <h2 id="result-title" class="result-title">Prize Title</h2>
+      <p id="result-desc" class="result-desc">Prize description goes here.</p>
+
+      <div class="verification-box">
+        <div class="verification-top">
+          <span class="verification-label">🔒 Locked First Choice</span>
+          <span id="verification-code" class="verification-code">#BOX-0000</span>
+        </div>
+        <div id="verification-meta" class="verification-meta"></div>
+        <div class="screenshot-callout">
+          📸 Snap your screenshot now before tapping to see what else was inside!
+        </div>
+      </div>
+
+      <div id="peek-section" class="peek-section">
+        <button id="peek-btn" type="button" class="peek-btn">
+          👀 I took my screenshot — Show what I could've won
+        </button>
+
+        <div id="confirm-box" class="confirm-box hidden">
+          <p class="confirm-text">
+            Promise you already took your screenshot of your official pick? Once opened, the other boxes will show what was inside.
+          </p>
+          <div class="confirm-actions">
+            <button id="confirm-yes-btn" type="button" class="btn-confirm-yes">
+              Yes, reveal the other boxes
+            </button>
+            <button id="confirm-cancel-btn" type="button" class="btn-confirm-cancel">
+              Wait, let me screenshot first
+            </button>
+          </div>
+        </div>
+
+        <div id="peek-unlocked-banner" class="peek-unlocked-banner hidden">
+          ✨ Here is what was hiding in the other boxes! Your locked pick above is still your official result.
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <div>Made with love • One pick per session</div>
+      <button id="reset-btn" type="button" class="reset-link" title="Reset session on this device">
+        Reset board (for testing)
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "mntuwam_mystery_boxes_v3_south_africa";
+
+    const PRIZES = [
+      {
+        id: "r500",
+        title: "R500 Cash",
+        emoji: "💸",
+        badge: "🏆 Grand Prize",
+        desc: "Big win, mntuwam! R500 coming straight to you—send that screenshot right now to claim bragging rights.",
+        isGrand: true
+      },
+      {
+        id: "sunglasses",
+        title: "Era by DJ Zinhle Sunglasses",
+        emoji: "🕶️",
+        badge: "✨ Style Drop",
+        desc: "Main character energy unlocked. Sleek Era by DJ Zinhle shades are officially yours.",
+        isGrand: false
+      },
+      {
+        id: "kisses_hugs",
+        title: "Unlimited Kisses & Hugs",
+        emoji: "💋",
+        badge: "🤍 Sweetest Win",
+        desc: "Redeemable anytime, anywhere, with zero expiry date. Extra tight hugs included.",
+        isGrand: false
+      },
+      {
+        id: "vape",
+        title: "Vape",
+        emoji: "💨",
+        badge: "☁️ Smooth Pull",
+        desc: "You pulled the vape box! Smooth clouds and good vibes coming your way.",
+        isGrand: false
+      },
+      {
+        id: "brutal_fruit",
+        title: "Brutal Fruit",
+        emoji: "🥂",
+        badge: "🍓 Crisp & Chilled",
+        desc: "Ice-cold Brutal Fruit energy! Time to chill and enjoy the moment.",
+        isGrand: false
+      },
+      {
+        id: "empty",
+        title: "Empty Box",
+        emoji: "🫙",
+        badge: "😅 Plot Twist",
+        desc: "Nothing but air and suspense in this one! Send the screenshot so I know you didn't rig it.",
+        isGrand: false
+      }
+    ];
+
+    const boxesGridEl = document.getElementById("boxes-grid");
+    const resultCardEl = document.getElementById("result-card");
+    const resultBadgeEl = document.getElementById("result-badge");
+    const resultEmojiEl = document.getElementById("result-emoji");
+    const resultTitleEl = document.getElementById("result-title");
+    const resultDescEl = document.getElementById("result-desc");
+    const verificationCodeEl = document.getElementById("verification-code");
+    const verificationMetaEl = document.getElementById("verification-meta");
+    const peekBtnEl = document.getElementById("peek-btn");
+    const confirmBoxEl = document.getElementById("confirm-box");
+    const confirmYesBtnEl = document.getElementById("confirm-yes-btn");
+    const confirmCancelBtnEl = document.getElementById("confirm-cancel-btn");
+    const peekUnlockedBannerEl = document.getElementById("peek-unlocked-banner");
+    const resetBtnEl = document.getElementById("reset-btn");
+
+    function shuffleArray(items) {
+      const arr = [...items];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function generateVerificationCode(boxIndex, prizeId) {
+      const randomPart = Math.floor(1000 + Math.random() * 9000);
+      const tag = prizeId.slice(0, 3).toUpperCase();
+      return `B${boxIndex + 1}-${tag}-${randomPart}`;
+    }
+
+    function formatTimestamp(isoString) {
+      try {
+        const date = new Date(isoString);
+        return date.toLocaleString([], {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      } catch {
+        return isoString;
+      }
+    }
+
+    function createFreshState() {
+      return {
+        board: shuffleArray(PRIZES),
+        pickedIndex: null,
+        pickedAt: null,
+        verificationCode: null,
+        revealedOthers: false
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const fresh = createFreshState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+          return fresh;
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.board) || parsed.board.length !== 6) {
+          const fresh = createFreshState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+          return fresh;
+        }
+        return {
+          board: parsed.board,
+          pickedIndex: typeof parsed.pickedIndex === "number" ? parsed.pickedIndex : null,
+          pickedAt: parsed.pickedAt || null,
+          verificationCode: parsed.verificationCode || null,
+          revealedOthers: Boolean(parsed.revealedOthers)
+        };
+      } catch {
+        return createFreshState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage quota issues
+      }
+    }
+
+    function handleBoxClick(index) {
+      if (state.pickedIndex !== null) return;
+
+      state.pickedIndex = index;
+      state.pickedAt = new Date().toISOString();
+      state.verificationCode = generateVerificationCode(index, state.board[index].id);
+      state.revealedOthers = false;
+      saveState();
+
+      render();
+
+      const chosenPrize = state.board[index];
+      if (chosenPrize.isGrand) {
+        launchConfetti(130);
+      } else if (chosenPrize.id !== "empty") {
+        launchConfetti(55);
+      }
+    }
+
+    function render() {
+      boxesGridEl.innerHTML = "";
+      const hasPicked = state.pickedIndex !== null;
+
+      state.board.forEach((prize, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gift-box-btn";
+
+        const isSelected = hasPicked && state.pickedIndex === idx;
+        const showPeekPrize = hasPicked && state.revealedOthers && !isSelected;
+
+        if (isSelected) {
+          btn.classList.add("selected");
+          btn.disabled = true;
+        } else if (showPeekPrize) {
+          btn.classList.add("peek-unpicked");
+          btn.disabled = true;
+        } else if (hasPicked) {
+          btn.classList.add("locked-other");
+          btn.disabled = true;
+        } else {
+          btn.addEventListener("click", () => handleBoxClick(idx));
+        }
+
+        let hintText = "Tap to open";
+        if (isSelected) {
+          hintText = "Your 1st pick";
+        } else if (showPeekPrize) {
+          hintText = "Other box";
+        } else if (hasPicked) {
+          hintText = "Locked";
+        }
+
+        btn.innerHTML = `
+          <span class="box-number">Box ${idx + 1}</span>
+          <div class="box-visual" aria-hidden="true">
+            <span class="ribbon-bow">🎀</span>
+            <div class="box-lid"></div>
+            <div class="box-base"></div>
+          </div>
+          <span class="box-hint">${hintText}</span>
+          ${showPeekPrize ? `<div class="peek-prize-badge">${prize.emoji} ${prize.title}</div>` : ""}
+        `;
+
+        boxesGridEl.appendChild(btn);
+      });
+
+      if (!hasPicked) {
+        resultCardEl.classList.add("hidden");
+        return;
+      }
+
+      const pickedPrize = state.board[state.pickedIndex];
+      resultCardEl.classList.remove("hidden");
+      resultBadgeEl.textContent = `${pickedPrize.badge} • Box ${state.pickedIndex + 1}`;
+      resultEmojiEl.textContent = pickedPrize.emoji;
+      resultTitleEl.textContent = pickedPrize.title;
+      resultDescEl.textContent = pickedPrize.desc;
+      verificationCodeEl.textContent = state.verificationCode || `#BOX-${state.pickedIndex + 1}`;
+      verificationMetaEl.textContent = `Picked Box ${state.pickedIndex + 1} at ${formatTimestamp(state.pickedAt)}.`;
+
+      if (state.revealedOthers) {
+        peekBtnEl.classList.add("hidden");
+        confirmBoxEl.classList.add("hidden");
+        peekUnlockedBannerEl.classList.remove("hidden");
+      } else {
+        peekBtnEl.classList.remove("hidden");
+        peekUnlockedBannerEl.classList.add("hidden");
+      }
+    }
+
+    peekBtnEl.addEventListener("click", () => {
+      confirmBoxEl.classList.toggle("hidden");
+    });
+
+    confirmCancelBtnEl.addEventListener("click", () => {
+      confirmBoxEl.classList.add("hidden");
+    });
+
+    confirmYesBtnEl.addEventListener("click", () => {
+      state.revealedOthers = true;
+      saveState();
+      confirmBoxEl.classList.add("hidden");
+      render();
+    });
+
+    resetBtnEl.addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = createFreshState();
+      saveState();
+      confirmBoxEl.classList.add("hidden");
+      render();
+    });
+
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animationFrameId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti(count = 70) {
+      const colors = ["#ff8fb1", "#ffd166", "#f3c6a5", "#ffffff", "#ff4d8d"];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -4 - Math.random() * 7,
+          size: 5 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          life: 1
+        });
+      }
+      if (!animationFrameId) {
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22;
+        p.vx *= 0.99;
+        p.rotation += p.vRot;
+        p.life -= 0.012;
+
+        if (p.life > 0) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        }
+      });
+
+      particles = particles.filter((p) => p.life > 0 && p.y < canvas.height + 30);
+
+      if (particles.length > 0) {
+        animationFrameId = requestAnimationFrame(animateConfetti);
+      } else {
+        animationFrameId = null;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
